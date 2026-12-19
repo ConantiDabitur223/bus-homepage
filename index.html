@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BUS 홈페이지 시안</title>
-<meta name="claude:search" content="Bio United Systems(BUS) 기업 홈페이지 시안. 바이오공정 단계별 솔루션, 취급 브랜드 8곳, 품번·제품명 제품 검색, 국문 카탈로그 자료실, 품질문서 요청, 견적·상담 문의 화면을 하나의 웹사이트로 둘러볼 수 있다. 흰 바탕에 BUS 레드, 클린룸·공정 사진을 쓴 B2B 기업 사이트 프로토타입.">
+<meta name="claude:search" content="Bio United Systems(BUS) 기업 홈페이지 시안. 바이오공정 단계별 솔루션, 취급 브랜드 8곳, 품번·제품명 검색과 장바구니가 있는 온라인 몰, 국문 카탈로그 자료실, 품질문서 요청, 견적·상담 문의 화면을 하나의 웹사이트로 둘러볼 수 있다. 흰 바탕에 BUS 레드, 클린룸·공정 사진을 쓴 B2B 기업 사이트 프로토타입.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5b6170,#a3a9b6);--line:light-dark(#e3e5ea,#2a2e37);--soft:light-dark(#f4f5f7,#191c23);--red:#e8070b;--redt:light-dark(#c80408,#ff5458);--deep:#0f2238;--chip:#fff}
@@ -216,6 +216,20 @@ footer .logo img{height:26px}
 .ptab code{font-size:13.5px;word-break:break-all}.ptab td:nth-child(2){min-width:220px}
 .pcta{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:18px 22px}.pcta div{display:grid;gap:4px}.pcta span{color:var(--mut);font-size:15px}
 @media(max-width:600px){.pbox{flex-direction:column}.ptab td:nth-child(2){min-width:0}}
+.cartbtn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;text-decoration:none;color:inherit}
+.cartbtn span[hidden]{display:none}
+.cartbtn span{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:12px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:980px){.cartbtn{margin-left:auto}.sbtn{margin-left:0}}
+.buy{white-space:nowrap}.qty{width:64px;font:15px Pretendard,sans-serif;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;min-height:40px}
+.add{margin-left:6px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:0 14px;min-height:40px;font:600 14px Pretendard,sans-serif;cursor:pointer}
+.add:hover{filter:brightness(.92)}.price{min-width:70px}
+.rm{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:var(--mut);cursor:pointer;min-height:36px;font:14px Pretendard,sans-serif}
+.cartgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+@media(max-width:900px){.cartgrid{grid-template-columns:1fr}}
+.sum{border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px;position:sticky;top:90px}
+.sum>div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}.sum>div span{color:var(--mut)}
+.sum form{gap:12px;margin-top:6px}.sum form .btn{justify-content:center}
+.empty{text-align:center;padding:40px 0}.empty .lead{margin-inline:auto}
 .toast:empty,.toast:not(.show){visibility:hidden}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#15171c;color:#fff;padding:12px 20px;border-radius:10px;font-size:15px;transition:transform .25s;z-index:50;max-width:calc(100% - 32px)}
 .toast.show{transform:translateX(-50%)}
@@ -230,11 +244,12 @@ footer .logo img{height:26px}
     <nav class="main" id="nav">
       <a href="#solutions" data-n="solutions">공정별 솔루션</a>
       <a href="#brands" data-n="brands">브랜드</a>
-      <a href="#products" data-n="products">제품 검색</a>
+      <a href="#products" data-n="products">온라인 몰</a>
       <a href="#resources" data-n="resources">자료실</a>
       <a href="#quality" data-n="quality">품질문서</a>
       <a href="#about" data-n="about">회사소개</a>
     </nav>
+    <a class="cartbtn" href="#cart" aria-label="장바구니"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span id="cartn" hidden>0</span></a>
     <button class="sbtn" id="sbtn" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <a class="btn p hcta" href="#contact">견적·상담 문의</a>
     <button class="menu" id="menu" aria-label="메뉴"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -368,6 +383,7 @@ const ICON={
  brand:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>',
  doc:'<svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
  qa:'<svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+ cart:'<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>',
  quote:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>'
 };
 const bn=id=>B.find(b=>b.id===id), pn=id=>P.find(p=>p.id===id);
@@ -393,6 +409,7 @@ const V={
   <div class="finder">
    <a href="#solutions">${ICON.sol}<b>공정으로 찾기</b><span>Upstream부터 QC까지 6단계</span></a>
    <a href="#brands">${ICON.brand}<b>브랜드로 찾기</b><span>취급 브랜드 8곳</span></a>
+   <a href="#products">${ICON.cart}<b>온라인 몰</b><span>품번으로 찾아 바로 주문 요청</span></a>
    <a href="#resources">${ICON.doc}<b>카탈로그 받기</b><span>국문 자료 우선 제공</span></a>
    <a href="#quality">${ICON.qa}<b>품질문서 요청</b><span>CoA, 규제 성명서</span></a>
    <a href="#contact">${ICON.quote}<b>견적·샘플 요청</b><span>담당 기술영업 연결</span></a>
@@ -405,19 +422,6 @@ const V={
  <section class="band soft"><div class="wrap">
   <div class="sh"><div><h2>취급 브랜드</h2><p class="lead">각 브랜드의 공식 공급 파트너로서 제품 선정부터 품질문서, 납기까지 함께 관리합니다.</p></div></div>
   <div class="bgrid">${B.map(card).join('')}</div>
- </div></section>
- <section class="band"><div class="wrap lib">
-  <img src="img/equip.jpg" alt="공정 장비를 조작하는 연구원">
-  <div>
-   <h2>국문 카탈로그 자료실</h2>
-   <p class="lead">Avantor, BASF, CPC, Ecolab 주요 카탈로그 11종을 국문으로 옮겼습니다. 국문 번역본과 영문 원문을 함께 내려받을 수 있습니다.</p>
-   <div class="kpis">
-    <div><span class="big">${R.filter(r=>r[5]==='ko').length}</span><span>국문 자료</span></div>
-    <div><span class="big">${R.filter(r=>r[7]).length}</span><span>국문 번역 완료</span></div>
-    <div><span class="big">${R.length}</span><span>바로 받을 수 있는 자료</span></div>
-   </div>
-   <a class="btn p" href="#resources">자료실 바로가기</a>
-  </div>
  </div></section>
  <section class="band why"><div class="wrap">
   <h2>BUS와 일하는 이유</h2>
@@ -441,7 +445,7 @@ const V={
  brands:()=>`${ph('<a href="#home">홈</a> / 브랜드','취급 브랜드','바이오공정 원료와 정제, 싱글유즈, 오염관리, 작업자 안전까지 8개 브랜드를 공급합니다.','img/brands-hero.jpg')}
  <section class="band"><div class="wrap"><div class="bgrid">${B.map(card).join('')}</div></div></section>`,
 
- products:()=>`<section class="band ph psh"><div class="wrap" style="display:block"><div class="crumb"><a href="#home">홈</a> / 제품 검색</div><h1>제품 검색</h1><p>Bio United Systems가 공급하는 Avantor, BASF, CPC, Nordson, Ecolab, Amicogen, Dräger 제품을 품번이나 제품명으로 찾아보세요.</p>
+ products:()=>`<section class="band ph psh"><div class="wrap" style="display:block"><div class="crumb"><a href="#home">홈</a> / 온라인 몰</div><h1>BUS 온라인 몰</h1><p>Avantor, BASF, CPC, Nordson, Ecolab, Amicogen, Dräger 제품을 품번이나 제품명으로 찾아 장바구니에 담고, 한 번에 주문·견적을 요청하세요.</p>
   <div class="pbox"><input id="pq" type="search" placeholder="품번 또는 제품명 (예: sodium chloride, AseptiQuik, 06508-17, X-plore)" autocomplete="off"><button class="btn p" id="pgo" type="button">검색</button></div>
   <div class="pchips" id="pchips">${['Sodium Chloride','Tris','Sucrose','AseptiQuik','MicroCNX','L/S Pump Tubing','3D bag','Kolliphor','X-plore','DMEM'].map(x=>`<button type="button" data-q="${x}">${x}</button>`).join('')}</div>
  </div></section>
@@ -453,8 +457,11 @@ const V={
   <p class="mut" id="pcount" style="margin:4px 0 14px">제품 목록을 불러오는 중…</p>
   <div id="pt"></div>
   <div style="text-align:center;margin-top:18px"><button class="btn" id="pmore" type="button" hidden>더 보기</button></div>
-  <p class="note">가격과 납기는 수량·포장 단위에 따라 달라지므로 견적으로 안내드립니다. 목록에 없는 제품도 문의해 주십시오.</p>
+  <p class="note">가격은 준비 중입니다. 주문 요청을 보내 주시면 수량·포장 단위에 맞는 가격과 납기를 회신드립니다. 목록에 없는 제품도 문의해 주십시오.</p>
  </div></section>`,
+
+ cart:()=>`<section class="band ph psh"><div class="wrap" style="display:block"><div class="crumb"><a href="#home">홈</a> / <a href="#products">온라인 몰</a> / 장바구니</div><h1>장바구니</h1><p>담은 제품을 확인하고 주문 요청을 보내 주세요. 담당 기술영업이 가격과 납기를 확인해 회신드립니다.</p></div></section>
+ <section class="band"><div class="wrap"><div id="cartbox"></div></div></section>`,
 
  resources:()=>`${ph('<a href="#home">홈</a> / 자료실','카탈로그 자료실','브랜드와 공정으로 자료를 찾고 바로 내려받으세요. 국문 번역 자료는 영문 원문도 함께 제공합니다.','img/chem.jpg')}
  <section class="band"><div class="wrap">
@@ -554,7 +561,7 @@ const brandView=b=>{
  const rs=R.filter(r=>r[1]===b.id);
  return `${ph(`<a href="#home">홈</a> / <a href="#brands">브랜드</a> / ${esc(b.name)}`,esc(b.name),b.desc,`img/${b.img}.jpg`,b.logo)}
  <section class="band"><div class="wrap"><h2 style="margin-bottom:22px">제품 라인업</h2>${b.pending?'<p class="note" style="margin:-6px 0 22px">상세 제품 정보와 자료를 준비하고 있습니다. 필요한 제품은 문의 주시면 안내드립니다.</p>':''}<div class="lines">${b.lines.map(l=>`<div class="line"><h3>${l[0]}</h3><p>${l[1]}</p><div class="tags">${tagP(l[2])}</div></div>`).join('')}</div>
-  <div class="pcta"><div><b>${esc(b.name)} 제품 찾기</b><span>품번이나 제품명으로 취급 제품을 검색하고 견적을 요청하세요.</span></div><a class="btn p" href="#products" data-pb="${b.id}">제품 검색</a></div>
+  <div class="pcta"><div><b>${esc(b.name)} 제품 찾기</b><span>품번이나 제품명으로 취급 제품을 검색하고 견적을 요청하세요.</span></div><a class="btn p" href="#products" data-pb="${b.id}">온라인 몰</a></div>
   ${b.sub?`<div class="tags" style="margin-top:28px;gap:12px">${b.sub.map(s=>`<span style="background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:10px 16px"><img src="logo/${s}.png" alt="${s}" style="height:28px;width:auto"></span>`).join('')}</div>`:''}
  </div></section>
  <section class="band soft"><div class="wrap"><h2 style="margin-bottom:22px">카탈로그·자료</h2>${rs.length?rtable(rs):'<p class="lead" style="margin-top:0">국문 자료를 준비하고 있습니다. 필요한 자료는 문의 주시면 바로 보내드립니다.</p>'}</div></section>`;
@@ -576,7 +583,7 @@ const drawP=()=>{const t=document.getElementById('pt');if(!t)return;if(!PD){t.in
  const hit=[];for(let i=0;i<PD.r.length;i++){const r=PD.r[i];if(bi>=0&&r[3]!==bi)continue;if(li>=0&&r[4]!==li)continue;const k=PD.k[i];if(toks.every(x=>k.includes(x)))hit.push(r)}
  document.getElementById('pcount').textContent=`${hit.length.toLocaleString()}개 제품`+(toks.length||bi>=0||li>=0?' (검색 조건 적용)':` · 전체 ${PD.r.length.toLocaleString()}개`);
  const show=hit.slice(0,pState.n);
- t.innerHTML=show.length?`<div class="tw"><table class="stack ptab"><thead><tr><th>품번</th><th>제품명</th><th>규격·포장</th><th>브랜드 · 제품군</th><th></th></tr></thead><tbody>${show.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(B[B.findIndex(x=>x.id===PD.b[r[3]])].name)}<br><span class="mut">${esc(PD.l[r[4]])}</span></td><td><a class="dl" href="#contact" data-pq="${esc(r[0]+' '+r[1])}">견적 문의</a></td></tr>`).join('')}</tbody></table></div>`:'<p class="lead">검색 결과가 없습니다. 다른 이름이나 품번으로 찾아보시거나 문의해 주십시오.</p>';
+ t.innerHTML=show.length?`<div class="tw"><table class="stack ptab"><thead><tr><th>품번</th><th>제품명</th><th>규격·포장</th><th>브랜드 · 제품군</th><th>가격</th><th>수량</th></tr></thead><tbody>${show.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(B[B.findIndex(x=>x.id===PD.b[r[3]])].name)}<br><span class="mut">${esc(PD.l[r[4]])}</span></td><td class="price"></td><td class="buy"><input type="number" min="1" value="1" aria-label="수량" class="qty"><button type="button" class="add" data-code="${esc(r[0])}">담기</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="lead">검색 결과가 없습니다. 다른 이름이나 품번으로 찾아보시거나 문의해 주십시오.</p>';
  document.getElementById('pmore').hidden=hit.length<=pState.n;
 };
 const initP=()=>{const q=document.getElementById('pq');q.value=pState.q;document.getElementById('pb').value=pState.b;
@@ -588,14 +595,31 @@ const initP=()=>{const q=document.getElementById('pq');q.value=pState.q;document
  document.getElementById('pmore').onclick=()=>{pState.n+=50;drawP()};
  loadPD().then(()=>{fillLines();drawP()}).catch(()=>{document.getElementById('pcount').textContent='제품 목록을 불러오지 못했습니다. 새로고침해 주십시오.'});
 };
+const CK='bus-cart';let CART=[];try{CART=JSON.parse(localStorage.getItem(CK)||'[]')}catch(e){CART=[]}
+const saveCart=()=>{try{localStorage.setItem(CK,JSON.stringify(CART))}catch(e){}const n=CART.reduce((a,c)=>a+c.q,0),el=document.getElementById('cartn');el.textContent=n;el.hidden=!n};
+const addCart=(r,q)=>{const f=CART.find(c=>c.c===r[0]);if(f)f.q+=q;else CART.push({c:r[0],n:r[1],s:r[2],b:B.find(x=>x.id===PD.b[r[3]]).name,q});saveCart();toast(`장바구니에 담았습니다: ${r[1].slice(0,40)} × ${q}`)};
+const drawCart=()=>{const box=document.getElementById('cartbox');if(!box)return;
+ if(!CART.length){box.innerHTML='<div class="empty"><h2>장바구니가 비어 있습니다</h2><p class="lead">온라인 몰에서 품번이나 제품명으로 제품을 찾아 담아 주세요.</p><a class="btn p" href="#products" style="margin-top:20px">온라인 몰로 가기</a></div>';return}
+ box.innerHTML=`<div class="cartgrid"><div><div class="tw"><table class="stack"><thead><tr><th>품번</th><th>제품명</th><th>규격·포장</th><th>가격</th><th>수량</th><th></th></tr></thead><tbody>${CART.map((c,i)=>`<tr><td><code>${esc(c.c)}</code></td><td><b>${esc(c.n)}</b><br><span class="mut">${esc(c.b)}</span></td><td>${esc(c.s)}</td><td class="price"></td><td><input type="number" min="1" value="${c.q}" class="qty" data-i="${i}" aria-label="수량"></td><td><button type="button" class="rm" data-i="${i}">삭제</button></td></tr>`).join('')}</tbody></table></div>
+ <button type="button" class="btn" id="cclear" style="margin-top:14px">장바구니 비우기</button></div>
+ <aside class="sum"><h3>주문 요약</h3><div><span>품목 수</span><b>${CART.length}</b></div><div><span>총 수량</span><b>${CART.reduce((a,c)=>a+c.q,0)}</b></div><div><span>예상 금액</span><b></b></div><p class="mut" style="font-size:14px">가격은 주문 요청 후 회신드립니다. 부가세·배송비 별도.</p>
+ <form id="of"><label>회사명<input id="of-co" required></label><label>담당자<input id="of-nm" required></label><label>이메일<input id="of-em" type="email" required></label><label>연락처<input id="of-ph" type="tel" required></label><label>배송지<input id="of-ad"></label><label>희망 납기<input id="of-dt" type="date"></label><label>요청사항<textarea id="of-msg" placeholder="Lot 지정, CoA 동봉 등"></textarea></label><button class="btn p" type="submit">주문 요청 보내기</button><div class="ok" id="of-ok"></div></form></aside></div>`;
+};
+v.addEventListener('click',e=>{const a=e.target.closest('.add');if(a&&PD){const r=PD.r.find(x=>x[0]===a.dataset.code);const q=Math.max(1,parseInt(a.parentElement.querySelector('.qty').value)||1);if(r)addCart(r,q)}
+ const rm=e.target.closest('.rm');if(rm){CART.splice(+rm.dataset.i,1);saveCart();drawCart()}
+ if(e.target.id==='cclear'){CART=[];saveCart();drawCart()}});
+v.addEventListener('change',e=>{const q=e.target.closest('#cartbox .qty');if(q){CART[+q.dataset.i].q=Math.max(1,parseInt(q.value)||1);saveCart();setTimeout(drawCart,0)}});
+v.addEventListener('submit',e=>{if(e.target.id!=='of')return;e.preventDefault();e.stopImmediatePropagation();const no='BUS-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(Math.random()*9000)+1000);
+ const box=document.getElementById('cartbox');box.innerHTML=`<div class="empty"><h2>주문 요청이 접수되었습니다</h2><p class="lead">요청 번호 <b>${no}</b> · ${CART.length}개 품목. 담당 기술영업이 가격과 납기를 확인해 회신드립니다.</p><p class="note">시안 화면입니다. 실제 사이트에서는 요청이 담당자에게 전달됩니다.</p><a class="btn p" href="#products" style="margin-top:20px">계속 둘러보기</a></div>`;CART=[];saveCart();window.scrollTo(0,0)},true);
 const route=()=>{
  const h=(location.hash||'#home').slice(1);
  const p=pn(h),b=bn(h);
  v.innerHTML=p?procView(p):b?brandView(b):(V[h]||V.home)();
  if(h!=='contact')window.__q='';
- document.querySelectorAll('nav.main a').forEach(a=>{const n=a.dataset.n;a.classList.toggle('on',n===h||(n==='solutions'&&!!p)||(n==='brands'&&!!b))});
+ document.querySelectorAll('nav.main a').forEach(a=>{const n=a.dataset.n;a.classList.toggle('on',n===h||(n==='solutions'&&!!p)||(n==='brands'&&!!b)||(n==='products'&&h==='cart'))});
  document.getElementById('nav').classList.remove('open');
  if(h==='products')initP();
+ if(h==='cart')drawCart();
   if(h==='resources'){['rq','rb','rp','rs'].forEach(i=>document.getElementById(i).addEventListener('input',drawR));drawR()}
  window.scrollTo(0,0);
 };
@@ -622,9 +646,10 @@ const IDX=[...P.map(p=>({t:`${p.k} · ${p.name}`,s:'공정',h:p.id,k:p.k+p.name+
 qi.addEventListener('input',()=>{const q=qi.value.trim().toLowerCase();
  if(!q){sr.innerHTML='';return}
  const m=IDX.filter(x=>x.k.toLowerCase().includes(q)).slice(0,8);
- sr.innerHTML=`<a href="#products" data-hq="${esc(qi.value.trim())}"><span>제품 검색에서 <b>‘${esc(qi.value.trim())}’</b> 찾기</span><small>품번·제품명</small></a>`+m.map(x=>`<a href="#${x.h}">${esc(x.t)}<small>${esc(x.s)}</small></a>`).join('')});
+ sr.innerHTML=`<a href="#products" data-hq="${esc(qi.value.trim())}"><span>온라인 몰에서 <b>‘${esc(qi.value.trim())}’</b> 찾기</span><small>품번·제품명</small></a>`+m.map(x=>`<a href="#${x.h}">${esc(x.t)}<small>${esc(x.s)}</small></a>`).join('')});
 qi.addEventListener('keydown',e=>{if(e.key==='Enter'&&qi.value.trim()){pState={q:qi.value.trim(),b:'',l:'',erp:false,n:50};sp.classList.remove('open');qi.value='';sr.innerHTML='';if(location.hash==='#products')route();else location.hash='products'}});
 sr.addEventListener('click',e=>{const hq=e.target.closest('[data-hq]');if(hq){pState={q:hq.dataset.hq,b:'',l:'',erp:false,n:50};if(location.hash==='#products')route()}if(e.target.closest('a')){sp.classList.remove('open');qi.value='';sr.innerHTML=''}});
+saveCart();
 document.getElementById('fbrands').innerHTML=B.map(b=>`<a href="#${b.id}">${esc(b.name)}</a>`).join('');
 route();
 }
