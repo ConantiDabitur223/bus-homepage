@@ -156,6 +156,9 @@ nav.main a:hover,nav.main a.on{color:var(--redt)}
 .lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .line{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:6px;align-content:start;background:var(--bg)}
 .line p{color:var(--mut);font-size:15px}
+.line .lpic{margin:-18px -20px 10px;aspect-ratio:16/10;overflow:hidden;border-radius:12px 12px 0 0;border-bottom:1px solid var(--line);background:#fff}
+.line .lpic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.line:hover .lpic img{transform:scale(1.04)}
 .line .tags{margin-top:6px}
 .line a.tag{text-decoration:none}
 .line a.tag:hover{color:var(--redt)}
@@ -565,7 +568,7 @@ const procView=p=>{
  const rs=R.filter(r=>r[2].split(' ').includes(p.id));
  return `${ph(`<a href="#home">홈</a> / <a href="#solutions">공정별 솔루션</a> / ${p.k}`,`${p.k} · ${p.name}`,p.desc,`img/${p.img}.jpg`)}
  <section class="band" style="padding-bottom:0"><div class="wrap"><nav class="subnav">${P.map(x=>`<a href="#${x.id}" class="${x.id===p.id?'on':''}">${x.k}</a>`).join('')}</nav></div></section>
- <section class="band"><div class="wrap"><h2 style="margin-bottom:22px">제품군</h2><div class="lines">${p.cats.map(c=>`<div class="line"><h3>${c[0]}</h3><p>${c[1]}</p><div class="tags">${tagB(c[2])}</div></div>`).join('')}</div></div></section>
+ <section class="band"><div class="wrap"><h2 style="margin-bottom:22px">제품군</h2><div class="lines">${p.cats.map((c,i)=>`<div class="line"><div class="lpic"><img src="img/prod/${{upstream:'up',downstream:'dn',fillfinish:'ff',cleaning:'cl',qclab:'qc',safety:'sf'}[p.id]}${i+1}.jpg" alt="${c[0]} 대표 제품" loading="lazy"></div><h3>${c[0]}</h3><p>${c[1]}</p><div class="tags">${tagB(c[2])}</div></div>`).join('')}</div></div></section>
  <section class="band soft"><div class="wrap"><h2 style="margin-bottom:22px">관련 자료</h2>${rtable(rs)}</div></section>`;
 };
 const brandView=b=>{
