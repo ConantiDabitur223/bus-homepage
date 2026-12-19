@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUS 홈페이지 시안</title>
+<meta name="claude:search" content="Bio United Systems(BUS) 기업 홈페이지 시안. 바이오공정 단계별 솔루션, 취급 브랜드 8곳, 품번·제품명 제품 검색, 국문 카탈로그 자료실, 품질문서 요청, 견적·상담 문의 화면을 하나의 웹사이트로 둘러볼 수 있다. 흰 바탕에 BUS 레드, 클린룸·공정 사진을 쓴 B2B 기업 사이트 프로토타입.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5b6170,#a3a9b6);--line:light-dark(#e3e5ea,#2a2e37);--soft:light-dark(#f4f5f7,#191c23);--red:#e8070b;--redt:light-dark(#c80408,#ff5458);--deep:#0f2238;--chip:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:700}
+h3{font-size:19px;font-weight:650}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.soft{background:var(--soft)}
+.mut{color:var(--mut)}
+.lead{font-size:18px;color:var(--mut);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;font:600 16px Pretendard,sans-serif;text-decoration:none;cursor:pointer;background:none;color:inherit}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* proto bar + header */
+.proto{background:#15171c;color:#fff;font-size:13px;text-align:center;padding:7px 16px}
+.proto b{color:#ff8a8c}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;max-width:1240px;margin:auto;padding:0 max(5vw,16px);height:70px}
+@media(min-width:1350px){.hd{padding-inline:0}}
+.logo img{height:30px;width:auto}
+.logo .lw{display:none}
+:root[data-theme=dark] .logo .lr{display:none}:root[data-theme=dark] .logo .lw{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .lr{display:none}:root:not([data-theme=light]) .logo .lw{display:block}}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15.5px}
+nav.main a:hover,nav.main a.on{color:var(--redt)}
+.sbtn,.menu{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.menu{display:none}
+.hcta{white-space:nowrap}
+@media(max-width:980px){nav.main{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 16px}nav.main.open{display:flex}.menu{display:grid}.hcta{display:none}.sbtn{margin-left:auto}}
+.search{display:none;border-top:1px solid var(--line);padding:14px max(5vw,16px) 18px;background:var(--bg)}
+.search.open{display:block}
+.search input{width:100%;max-width:1240px;display:block;margin:auto;font:16px Pretendard,sans-serif;padding:13px 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);color:inherit}
+#sres{max-width:1240px;margin:10px auto 0;display:grid;gap:4px}
+#sres a{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;text-decoration:none}
+#sres a:hover{background:var(--soft)}
+#sres small{color:var(--mut)}
+
+/* hero */
+.hero{position:relative;color:#fff;background:#0f2238 url(img/hero.jpg) 70% 30%/cover no-repeat;min-height:min(70vh,620px);display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,38,.92) 0%,rgba(10,22,38,.72) 45%,rgba(10,22,38,.05) 80%)}
+.hero .wrap{position:relative;width:100%}
+.hero h1{max-width:16em}
+.hero p{font-size:18px;max-width:40em;margin-top:18px;color:#dfe6ef}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .btn:not(.p){color:#fff}
+@media(max-width:700px){.hero{background-position:80% 30%}.hero::before{background:linear-gradient(180deg,rgba(10,22,38,.55),rgba(10,22,38,.92))}}
+
+/* finder */
+.finder{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:-56px;position:relative;z-index:2}
+.finder a{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;box-shadow:0 8px 24px rgba(15,34,56,.08);display:grid;gap:6px}
+.finder a:hover{border-color:var(--red)}
+.finder b{font-size:16.5px}
+.finder span{font-size:14px;color:var(--mut)}
+.finder svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:1.8}
+
+/* process journey */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.journey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;border-radius:16px;overflow:hidden}
+.journey a{position:relative;aspect-ratio:3/4.2;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:#0f2238 center/cover}
+.journey a::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,38,0) 20%,rgba(10,22,38,.55) 50%,rgba(10,22,38,.92))}
+.journey a>*{position:relative}
+.journey small{font-size:13px;color:#ffb3b4;font-weight:600}
+.journey b{font-size:18px;line-height:1.25}
+.journey span{font-size:13.5px;color:#d5dde8;margin-top:4px}
+.journey a:hover b{text-decoration:underline}
+@media(max-width:980px){.journey{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.journey a{aspect-ratio:3/3.4}}
+
+/* brands */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+@media(max-width:600px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bcard .lg{height:84px;padding:14px}.bcard .lg img{max-width:88%;max-height:44px}.bcard .tx{padding:12px 14px 14px}.bcard .tx b{font-size:15px}.bcard .tx span{font-size:13.5px}.finder a{padding:14px}.finder span{font-size:13px}}
+.bcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;background:var(--bg)}
+.bcard:hover{border-color:var(--red)}
+.bcard .lg{background:var(--chip);height:110px;display:grid;place-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.bcard .lg img{max-height:54px;max-width:70%;object-fit:contain}
+.bcard .tx{padding:16px 18px 18px;display:grid;gap:6px}
+.bcard .tx span{font-size:14.5px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mut);white-space:nowrap}
+
+/* library teaser + table */
+.lib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.lib{grid-template-columns:1fr}}
+.lib img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.big{font-size:clamp(40px,6vw,68px);font-weight:750;color:var(--redt);line-height:1}
+.kpis{display:flex;gap:clamp(20px,4vw,48px);flex-wrap:wrap;margin:26px 0}
+.kpis div{display:grid;gap:4px}
+.kpis span{font-size:14px;color:var(--mut)}
+.kpis .big{font-size:clamp(40px,6vw,64px);color:var(--redt)}
+.st{font-size:12.5px;font-weight:650;padding:3px 9px;border-radius:6px;white-space:nowrap;display:inline-block}
+.st.ko{background:#e8070b;color:#fff}
+.st.tr{background:light-dark(#fde7e7,#3a1517);color:var(--redt)}
+.st.tr{background:light-dark(#e6eef8,#16263a);color:light-dark(#1d4f8a,#8fbef2)}
+.st.en{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+
+/* why */
+.why{background:var(--deep);color:#fff}
+.why .lead{color:#c9d3e0}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:36px}
+.wgrid b{font-size:18px;display:block;margin-bottom:6px}
+.wgrid p{color:#c9d3e0;font-size:15.5px}
+.iso{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.iso span{background:#fff;color:#15171c;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px}
+.iso img{height:56px;width:auto;background:#fff;border-radius:8px;padding:6px 10px}
+
+/* cta */
+.cta{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative}
+.cta p{color:#ffe1e1;margin-top:8px;font-size:17px}
+.cta .btn{background:#fff;color:#c80408;border-color:#fff}
+.cta .mk{position:absolute;right:-10px;bottom:-30px;width:220px;opacity:.16;filter:brightness(0) invert(1)}
+
+/* inner page header */
+.ph{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.ph .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.ph p{color:#c9d3e0;font-size:17.5px;margin-top:14px;max-width:46ch}
+.ph .crumb{font-size:14px;color:#9fb0c6;margin-bottom:14px}
+.ph .crumb a{color:#c9d3e0}
+.ph .pic{border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#fff}
+.ph .pic img{width:100%;height:100%;object-fit:cover}
+.ph .pic{position:relative}
+.ph .pic .chip{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ph .pic .chip img{height:40px;width:auto;max-width:200px;object-fit:contain}
+@media(max-width:760px){.ph .wrap{grid-template-columns:1fr}}
+
+/* lists */
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.line{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:6px;align-content:start;background:var(--bg)}
+.line p{color:var(--mut);font-size:15px}
+.line .tags{margin-top:6px}
+.line a.tag{text-decoration:none}
+.line a.tag:hover{color:var(--redt)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.subnav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.subnav a{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:600}
+.subnav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:14px;color:var(--mut);border-left:3px solid var(--red);padding:4px 0 4px 12px;margin-top:18px}
+
+/* table */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tools input,.tools select,form input,form select,form textarea{font:16px Pretendard,sans-serif;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;min-height:46px}
+.tools input{flex:1 1 240px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13.5px;color:var(--mut);font-weight:600;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.dls{white-space:nowrap}td .dl2{display:inline-block;margin-left:6px;font-size:13.5px;color:var(--mut);padding:6px 4px}td .dl2:hover{color:var(--redt)}
+td .dl{display:inline-block;text-decoration:none;border:1px solid var(--line);background:none;color:inherit;border-radius:8px;padding:6px 12px;font:600 14px Pretendard,sans-serif;cursor:pointer;min-height:36px;white-space:nowrap}
+td .dl:hover{border-color:var(--red);color:var(--redt)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin-top:14px;align-items:center}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+
+/* forms */
+form{display:grid;gap:16px}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+label{display:grid;gap:6px;font-size:14.5px;font-weight:600}
+textarea{min-height:130px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:500;cursor:pointer;min-height:44px}
+.checks input{min-height:0;width:18px;height:18px;accent-color:var(--red)}
+.ok{display:none;border-radius:12px;padding:18px;background:light-dark(#eef6ee,#14261a);color:light-dark(#1f5f2a,#9fdcaa)}
+.ok.show{display:block}
+.info{display:grid;gap:18px;align-content:start}
+.info div{display:grid;gap:2px}
+.info span{font-size:14px;color:var(--mut)}
+.info b{font-size:18px}
+
+/* footer */
+footer{background:#0b1522;color:#c3ccd8;font-size:14.5px}
+.ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+@media(max-width:860px){.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.ft>div:first-child{grid-column:1/-1}}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px}
+footer a{display:block;text-decoration:none;padding:4px 0}
+footer a:hover{color:#fff}
+footer .logo img{height:26px}
+.fb{border-top:1px solid #22304a;margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#8392a7}
+
+.greet{margin-top:20px;display:grid;gap:12px;font-size:16.5px;line-height:1.75}
+.greet .sign{margin-top:8px;color:var(--mut)}.greet .sign b{color:var(--ink);font-size:18px}
+.hist{margin-top:28px;display:grid;gap:0;border-left:2px solid var(--line);padding-left:0}
+.hy{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:16px 0 16px 24px;position:relative}
+.hy::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.hy .yr{font-size:26px;font-weight:750;line-height:1.1}
+.hy .yr.hi{color:var(--redt)}
+.hy ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:16px}
+@media(max-width:600px){.hy{grid-template-columns:1fr;gap:6px}}
+.org div{border-top:3px solid var(--red);padding-top:14px}
+.why .org p,.org p{color:var(--mut)}
+.info h2{margin-bottom:4px}
+.psh .wrap{max-width:1000px}
+.pbox{display:flex;gap:10px;margin-top:24px}.pbox input{flex:1;font:17px Pretendard,sans-serif;padding:14px 18px;border-radius:12px;border:0;min-height:54px;color:#15171c;background:#fff}
+.pbox .btn{min-height:54px;padding:0 28px}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pchips button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font:14px Pretendard,sans-serif;cursor:pointer;min-height:36px}.pchips button:hover{background:rgba(255,255,255,.2)}
+.tools .pe{display:flex;align-items:center;gap:8px;font-weight:500;padding:0 6px;white-space:nowrap}.tools .pe input{width:20px;height:20px;min-height:0;padding:0;flex:none;accent-color:var(--red)}.tools select{flex:1 1 220px}
+.pbox .btn{justify-content:center}
+.ptab code{font-size:13.5px;word-break:break-all}.ptab td:nth-child(2){min-width:220px}
+.pcta{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:18px 22px}.pcta div{display:grid;gap:4px}.pcta span{color:var(--mut);font-size:15px}
+@media(max-width:600px){.pbox{flex-direction:column}.ptab td:nth-child(2){min-width:0}}
+.toast:empty,.toast:not(.show){visibility:hidden}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#15171c;color:#fff;padding:12px 20px;border-radius:10px;font-size:15px;transition:transform .25s;z-index:50;max-width:calc(100% - 32px)}
+.toast.show{transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="proto"><b>시안</b> · 홈페이지 리뉴얼 검토용 프로토타입입니다. 문의·견적 요청 전송은 아직 동작하지 않습니다.</div>
+<header>
+  <div class="hd">
+    <a class="logo" href="#home" aria-label="Bio United Systems 홈"><img class="lr" src="logo/bus.png" alt="Bio United Systems"><img class="lw" src="logo/bus-white.png" alt=""></a>
+    <nav class="main" id="nav">
+      <a href="#solutions" data-n="solutions">공정별 솔루션</a>
+      <a href="#brands" data-n="brands">브랜드</a>
+      <a href="#products" data-n="products">제품 검색</a>
+      <a href="#resources" data-n="resources">자료실</a>
+      <a href="#quality" data-n="quality">품질문서</a>
+      <a href="#about" data-n="about">회사소개</a>
+    </nav>
+    <button class="sbtn" id="sbtn" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <a class="btn p hcta" href="#contact">견적·상담 문의</a>
+    <button class="menu" id="menu" aria-label="메뉴"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="search" id="search">
+    <input id="q" type="search" placeholder="제품·브랜드·카탈로그 검색 (예: Protein A, 폴록사머, 커넥터)" autocomplete="off">
+    <div id="sres"></div>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<section class="band cta">
+  <img class="mk" src="logo/mark.png" alt="">
+  <div class="wrap">
+    <div><h2>공정에 맞는 제품을 함께 찾겠습니다</h2><p>견적, 샘플, 기술 자료가 필요하면 담당 기술영업이 직접 연락드립니다.</p></div>
+    <a class="btn" href="#contact">견적·상담 문의하기</a>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a class="logo" href="#home"><img src="logo/bus-white.png" alt="Bio United Systems"></a>
+        <p style="margin-top:16px">Bioprocess &amp; Chemical Solutions</p>
+        <p style="margin-top:12px">경기도 수원시 팔달구 중부대로 110, 한라시그마팰리스 상가 304B·305호 (16471)<br>Tel 031-232-6260 · Fax 031-232-6261</p>
+      </div>
+      <div><h4>공정별 솔루션</h4><a href="#upstream">Upstream</a><a href="#downstream">Downstream</a><a href="#fillfinish">Fill &amp; Finish</a><a href="#cleaning">세정·오염관리</a><a href="#qclab">QC·분석</a><a href="#safety">작업자 안전</a></div>
+      <div><h4>브랜드</h4><div id="fbrands"></div></div>
+      <div><h4>고객 지원</h4><a href="#resources">카탈로그 자료실</a><a href="#quality">품질문서 요청</a><a href="#contact">견적·샘플 요청</a><a href="#about">회사소개</a></div>
+    </div>
+    <div class="fb"><span>© 2026 Bio United Systems Co., Ltd.</span><span>ISO 9001 · ISO 14001 · ISO 45001</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<script>
+{
+const B=[
+ {id:'avantor-bmp',name:'Avantor Bioprocess',logo:'avantor',kind:'바이오공정 원료·정제·싱글유즈',img:'tank',
+  desc:'원료 화학물질부터 크로마토그래피 레진, 싱글유즈 유체 이송까지 바이오의약품 생산 전 공정을 하나의 포트폴리오로 지원합니다.',
+  sub:['jtbaker','masterflex','rim'],
+  lines:[['J.T.Baker® 공정용 화학물질','버퍼·무기염·산/염기, cGMP 등급 부형제(당류, 완충제, 등장화제)',['downstream','fillfinish']],
+   ['J.T.Baker® 바이오테크 시약','Viral Inactivation Solution, Cell Lysis Solution, Endonuclease',['downstream']],
+   ['J.T.Baker® 배지 첨가물','고순도 탄수화물, 아미노산, 미네랄·비타민',['upstream']],
+   ['BAKERBOND® 공정 크로마토그래피','PROchievA™ Protein A, 이온교환, 혼합모드 레진',['downstream']],
+   ['Hydrated buffer & media','Ready-to-use 버퍼, 버퍼 농축액, 맞춤 조제 배지',['upstream','downstream']],
+   ['Masterflex® 펌프·튜빙','연동식 펌프와 바이오공정용 튜빙',['upstream','downstream','fillfinish']],
+   ['싱글유즈 어셈블리','2D·3D 백, 탱크 라이너, 무균 샘플링, PUPSIT 어셈블리, RIM Bio 싱글유즈 시스템',['upstream','downstream','fillfinish']]]},
+ {id:'avantor-lss',name:'Avantor Lab & QC',logo:'vwr',kind:'실험실 시약·소모품',img:'qc',
+  desc:'QC·분석 실험실을 위한 고순도 용매와 시약, 보틀·필터 등 소모품, HPLC 컬럼을 공급합니다.',
+  sub:['jtbaker'],
+  lines:[['고순도 용매·분석 시약','HPLC·LC-MS 등급 용매, 분석 시약 (J.T.Baker®, Macron, BDH)',['qclab']],
+   ['Direct Dispense 패키징','대용량 용매를 개봉 없이 분주하는 패키징',['qclab']],
+   ['실험실 소모품','보틀, 시린지 필터, 피펫 팁, 바이알 (VWR®)',['qclab']],
+   ['HPLC 컬럼','Hichrom 분석 컬럼',['qclab']],
+   ['생화학 시약·혈청','AMRESCO® 생화학 시약, Seradigm FBS',['qclab','upstream']]]},
+ {id:'basf',name:'BASF Biopharma & Pharma Solutions',logo:'basf',kind:'배양 첨가제·의약품 첨가제',img:'protein',
+  desc:'세포배양 보호제와 바이오의약품 제형용 계면활성제, 경구·주사제용 의약품 첨가제를 공급합니다.',
+  lines:[['Kolliphor® P188 Bio · Cell Culture','CHO 세포배양 전단응력 보호용 폴록사머',['upstream']],
+   ['Kolliphor® 계면활성제·가용화제','Kolliphor® ELP, HS 15, SLS',['fillfinish']],
+   ['Soluplus®','난용성 약물 가용화용 고분자',['fillfinish']],
+   ['Kollidon® · Kollicoat®','결합제·붕해제·필름 코팅 고분자',['fillfinish']],
+   ['Kollisolv® · Kolliwax® · Kollicream®','용매·왁스·반고형 제형 첨가제',['fillfinish']]]},
+ {id:'cpc',name:'CPC',logo:'cpc',kind:'무균 커넥터',img:'manifold',
+  desc:'싱글유즈 공정의 무균 연결과 분리를 위한 커넥터를 유량·구경별로 공급합니다.',
+  lines:[['AseptiQuik® 무균 커넥터','S(1/4") · G(1/2") · L(1") · W(1½") 시리즈, STC',['upstream','downstream','fillfinish']],
+   ['MicroCNX® 소구경 커넥터','1/8" · 1/16" 소구경, 극저온 보관(ULT) 대응',['fillfinish']],
+   ['무균 연결·분리 일체형','AseptiQuik® G DC 시리즈',['downstream','fillfinish']],
+   ['비무균 퀵커넥트','MPC 시리즈 등 개방형 연결',['upstream','downstream']]]},
+ {id:'nordson',name:'Nordson MEDICAL',logo:'nordson',kind:'유체 피팅·부품',img:'pump',pending:1,
+  desc:'싱글유즈 유체 경로에 쓰이는 피팅과 커넥터 등 정밀 유체 부품을 공급합니다.',
+  lines:[['바이오공정용 피팅','바브·루어 피팅',['upstream','downstream']],
+   ['퀵 커넥터','비무균 연결용 커넥터',['upstream','downstream']],
+   ['체크밸브','역류 방지 부품',['upstream','downstream']]]},
+ {id:'ecolab',name:'Ecolab Life Sciences',logo:'ecolab',kind:'정제 레진·오염관리',img:'pipe',
+  desc:'Purolite™ 정제 레진과 클린룸 소독, 공정 장비 세정(CIP) 솔루션을 공급합니다.',
+  lines:[['Purolite™ 친화 레진','Praesto® Protein A 친화 레진',['downstream']],
+   ['Purolite™ 이온교환 레진','양이온·음이온 교환 레진',['downstream']],
+   ['Klercide™ 클린룸 소독제','멸균 소독제·세정제',['cleaning']],
+   ['Bioquell 과산화수소 증기 제독','HPV 기반 공간·장비 제독',['cleaning']],
+   ['CIP 세정 솔루션','공정 장비 세정제와 세정 프로그램',['cleaning']]]},
+ {id:'amicogen',name:'Amicogen',logo:'amicogen',kind:'세포배양 배지',img:'culture',
+  desc:'국내 GMP 시설에서 생산한 세포배양 배지와 피드를 공급합니다.',
+  lines:[['UltiMax™ G2','항체·이중항체·Fc-fusion 생산용 CHO 배지',['upstream']],
+   ['UltiMax™ Feed S','Fed-batch 배양용 피드',['upstream']],
+   ['기본 배지','DMEM, DMEM/F12, RPMI 1640, MEM·MEMα, IMDM, Medium 199',['upstream','qclab']],
+   ['버퍼·용수','DPBS, PBS, 세포배양용 WFI',['upstream','qclab']]]},
+ {id:'drager',name:'Dräger',logo:'drager',kind:'가스 감지·호흡 보호',img:'chem',
+  desc:'화학물질과 가스를 다루는 생산 현장의 작업자 안전을 위한 감지·보호 장비를 공급합니다.',
+  lines:[['고정식 가스 감지기','독성·가연성 가스와 산소 농도, 화염, 초음파 누출 감지',['safety']],
+   ['휴대용 가스 검지기','작업자 개인용 가스 검지기',['safety']],
+   ['호흡 보호구','X-plore® 일회용·반면형·전면형 마스크, 전동식(PAPR)',['safety']],
+   ['내화학·가스차단 보호복','화학물질 취급용 보호복',['safety']],
+   ['비상 탈출 마스크','긴급 대피용 호흡 보호구',['safety']]]}
+];
+const P=[
+ {id:'upstream',k:'Upstream',name:'세포배양',img:'culture',desc:'세포주 확장부터 생산 배양까지, 배지·피드·첨가제와 배지 조제·이송 장비를 공급합니다.',
+  cats:[['세포배양 배지·피드','UltiMax™ G2, UltiMax™ Feed S, 기본 배지',['amicogen']],['배지 첨가물','고순도 탄수화물·아미노산, Hydrated media',['avantor-bmp']],['전단응력 보호제','Kolliphor® P188 Bio · Cell Culture',['basf']],['배지 조제·이송','싱글유즈 백·믹싱 용기, 연동식 펌프',['avantor-bmp']],['무균 연결','AseptiQuik®, 피팅·퀵커넥트',['cpc','nordson']]]},
+ {id:'downstream',k:'Downstream',name:'정제',img:'column',desc:'회수·크로마토그래피·바이러스 불활화 단계에 필요한 레진, 버퍼, 시약을 공급합니다.',
+  cats:[['크로마토그래피 레진','BAKERBOND® PROchievA™, Purolite™ Praesto®, 이온교환·혼합모드',['avantor-bmp','ecolab']],['버퍼·공정 화학물질','J.T.Baker® 버퍼·무기염·산/염기, 버퍼 농축액',['avantor-bmp']],['바이러스 불활화·세포 용해','Viral Inactivation Solution, Cell Lysis Solution, Endonuclease',['avantor-bmp']],['버퍼 조제·이송','싱글유즈 백, 탱크 라이너, Masterflex® 펌프',['avantor-bmp']],['무균 연결·분리','AseptiQuik® G DC, 무균 커넥터',['cpc','nordson']]]},
+ {id:'fillfinish',k:'Fill & Finish',name:'제형·충전',img:'fill',desc:'원액 제형 조제부터 충전 라인 이송까지 부형제와 무균 유체 이송 제품을 공급합니다.',
+  cats:[['제형용 부형제','당류·완충제·등장화제 (J.T.Baker®)',['avantor-bmp']],['계면활성제·가용화제','Kolliphor®, Soluplus®',['basf']],['원액 이송 매니폴드','드럭 프로덕트 매니폴드, 무균 샘플링',['avantor-bmp']],['소구경 무균 연결','MicroCNX®, AseptiQuik®',['cpc']]]},
+ {id:'cleaning',k:'Cleaning',name:'세정·오염관리',img:'pipe',desc:'공정 장비 세정과 클린룸 소독·제독으로 오염 위험을 관리합니다.',
+  cats:[['CIP 세정','공정 장비 세정제와 세정 프로그램',['ecolab']],['클린룸 소독','Klercide™ 소독제·세정제',['ecolab']],['공간·장비 제독','Bioquell 과산화수소 증기',['ecolab']]]},
+ {id:'qclab',k:'QC Lab',name:'QC·분석',img:'qc',desc:'원료 입고 시험부터 공정·출하 시험까지 분석 실험실 소모품과 시약을 공급합니다.',
+  cats:[['고순도 용매·시약','HPLC·LC-MS 등급 용매, 분석 시약',['avantor-lss']],['소모품','보틀, 시린지 필터, 바이알, 피펫 팁',['avantor-lss']],['HPLC 컬럼','Hichrom',['avantor-lss']],['세포 기반 시험','기본 배지, DPBS·PBS',['amicogen']]]},
+ {id:'safety',k:'Safety',name:'작업자 안전',img:'chem',desc:'산·염기·용매와 가스를 다루는 생산 현장의 작업자를 보호합니다.',
+  cats:[['가스 감지','고정식 감지기, 휴대용 검지기',['drager']],['호흡 보호','X-plore® 마스크, 전동식 호흡보호구',['drager']],['보호복·비상 탈출','내화학 보호복, 비상 탈출 마스크',['drager']]]}
+];
+// st: ko 국문 제공 / tr 국문 번역 예정 / pt 요약 국문 / en 영문
+const R=[["바이오의약품 생산 솔루션 퀵가이드", "avantor-bmp", "upstream downstream fillfinish", "브로슈어", 12, "tr", "docs/avantor-biopharma-quickguide_EN.pdf", ""], ["바이오의약품용 화학물질·부형제 2026", "avantor-bmp", "downstream fillfinish", "브로슈어", 28, "tr", "docs/avantor-chemicals-excipients-2026_EN.pdf", ""], ["BAKERBOND® 공정 크로마토그래피 레진", "avantor-bmp", "downstream", "플라이어", 2, "tr", "docs/bakerbond-process-media_EN.pdf", ""], ["Masterflex® 바이오공정 펌프", "avantor-bmp", "upstream downstream fillfinish", "카탈로그", 22, "tr", "docs/masterflex-pumps_EN.pdf", ""], ["RIM Bio 싱글유즈 시스템", "avantor-bmp", "upstream downstream", "브로슈어", 43, "tr", "docs/rim-single-use_EN.pdf", ""], ["싱글유즈 솔루션", "avantor-bmp", "upstream downstream fillfinish", "브로슈어", 16, "en", "docs/avantor-single-use_EN.pdf", ""], ["세포·유전자치료제 제조 솔루션", "avantor-bmp", "upstream downstream", "브로슈어", 4, "en", "docs/avantor-cgt_EN.pdf", ""], ["고순도 용매 및 시약", "avantor-lss", "qclab", "데이터시트", 6, "tr", "docs/jtbaker-high-purity-solvents_EN.pdf", ""], ["Direct Dispense 포장 시스템", "avantor-lss", "qclab upstream", "브로슈어", 4, "tr", "docs/jtbaker-direct-dispense_EN.pdf", ""], ["VWR Chemicals for Biopharma", "avantor-lss", "qclab downstream", "브로슈어", 8, "en", "docs/vwr-chemicals-biopharma_EN.pdf", ""], ["VWR 세포배양 솔루션", "avantor-lss", "upstream qclab", "브로슈어", 24, "en", "docs/vwr-cell-culture_EN.pdf", ""], ["바이오의약품 원료 포트폴리오", "basf", "upstream fillfinish", "브로슈어", 5, "tr", "docs/basf-biopharma-ingredients_EN.pdf", ""], ["Upstream 세포배양용 폴록사머", "basf", "upstream", "기술자료", 4, "tr", "docs/basf-poloxamers-upstream_EN.pdf", ""], ["Pharma Solutions 제품 카탈로그", "basf", "fillfinish", "카탈로그", 48, "en", "docs/basf-pharma-solutions-catalog_EN.pdf", ""], ["바이오의약품 연결 솔루션", "cpc", "upstream downstream fillfinish", "카탈로그", 70, "tr", "docs/cpc-connection-solutions_EN.pdf", ""], ["CPC 전체 카탈로그", "cpc", "upstream downstream fillfinish", "카탈로그", 114, "en", "docs/cpc-full-catalog_EN.pdf", ""], ["Life Sciences 세정·소독·제독 솔루션", "ecolab", "cleaning downstream", "브로슈어", 9, "tr", "docs/ecolab-life-sciences-overview_EN.pdf", ""], ["친화 레진 선택 가이드", "ecolab", "downstream", "선택 가이드", null, "ko", "docs/ecolab-affinity-resin-guide_KO.pdf", ""], ["이온교환 레진 선택 가이드", "ecolab", "downstream", "선택 가이드", null, "ko", "docs/ecolab-ion-exchange-guide_KO.pdf", ""], ["Amicogen 제품 카탈로그 2026", "amicogen", "upstream", "카탈로그", 2, "ko", "docs/amicogen-catalog-2026_KO.pdf", ""], ["UltiMax™ G2 플라이어", "amicogen", "upstream", "플라이어", null, "ko", "docs/amicogen-ultimax-g2_KO.pdf", ""], ["UltiMax™ Feed S 플라이어", "amicogen", "upstream", "플라이어", null, "ko", "docs/amicogen-ultimax-feed-s_KO.pdf", ""], ["배지·버퍼 사용설명서 (26종 합본)", "amicogen", "upstream qclab", "사용설명서", null, "ko", "docs/amicogen-instructions-26_KO.pdf", ""], ["가스검지기 카탈로그", "drager", "safety", "카탈로그", null, "ko", "docs/drager-gas-detection_KO.pdf", ""], ["호흡 보호구 카탈로그", "drager", "safety", "카탈로그", null, "ko", "docs/drager-respiratory_KO.pdf", ""], ["내화학·가스차단 보호복 카탈로그", "drager", "safety", "카탈로그", null, "ko", "docs/drager-protective-suits_KO.pdf", ""]];
+const H=[
+ ['2026',['BASF Pharma Solutions 바이오의약품 원료 공급 개시','기술영업 전문 인력 확충, 공정 기반 영업 체계 구축','국문 기술자료 라이브러리 구축 및 홈페이지 리뉴얼'],0],
+ ['2022',['<b>연 매출 210억 원 달성</b>'],1],
+ ['2017',['BUS 온라인 쇼핑몰 오픈','평택·인천 지사 개설','ISO 9001, ISO 14001, OHSAS 18001 인증 취득'],0],
+ ['2016',['대전 지사 개설','New Zealand Pharmaceuticals 제품 판매 개시'],0],
+ ['2015',['DEB 대리점 계약'],0],
+ ['2014',['COPHEX 전시회 참가'],0],
+ ['2013',['Avantor Performance Materials 대리점 계약'],0],
+ ['2012',['Saint-Gobain Performance Plastics, Parker Korea 대리점 계약'],0],
+ ['2011',['비유에스 설립 (4월)','NIBSC, CPC, Fisher Science, Nordson Medical, GE Healthcare 제품 판매 개시','Spectrum 제품 판매 개시'],0]
+];
+const ORG=[['영업부 (수원 · 대전)','고객 공정 분석과 제품 제안, 샘플·평가 지원, 견적과 계약을 담당합니다.'],['고객지원 (CS)','주문 접수, 납기 안내, 품질문서 발송 등 고객 문의에 대응합니다.'],['물류','입출고와 재고를 관리하고 GMP 고객의 납기를 지킵니다.'],['약사','원료의약품·부형제의 규제 문서와 품질 관련 검토를 지원합니다.'],['경영지원','구매, 재무, 인사 등 회사 운영 전반을 지원합니다.']];
+const ST={ko:'국문',tr:'영문 · 국문 준비 중',en:'영문'};
+const Q=[['시험성적서 (CoA)','Lot별 시험성적서'],['규제 성명서','BSE/TSE, 원산지, 잔류용매, 원소불순물, 알레르겐 등'],['니트로사민 성명서','니트로사민 위험평가 관련 성명서'],['보관·취급 정보','SDS, 보관 조건, 유효기간'],['포장 사양','포장 재질·규격 정보'],['안정성 자료','장기·가속 안정성 데이터'],['변경 통지','제조소·공정 변경 통지(Change notification)']];
+const ICON={
+ sol:'<svg viewBox="0 0 24 24"><path d="M9 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-10V3"/><path d="M8 3h8M7 15h10"/></svg>',
+ brand:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>',
+ doc:'<svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+ qa:'<svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+ quote:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>'
+};
+const bn=id=>B.find(b=>b.id===id), pn=id=>P.find(p=>p.id===id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tagB=ids=>ids.map(i=>`<a class="tag" href="#${i}">${esc(bn(i).name)}</a>`).join('');
+const tagP=ids=>ids.map(i=>`<a class="tag" href="#${i}">${esc(pn(i).k)}</a>`).join('');
+const st=s=>`<span class="st ${s}">${ST[s]}</span>`;
+const v=document.getElementById('view');
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)};
+
+const card=b=>`<a class="bcard" href="#${b.id}"><div class="lg"><img src="logo/${b.logo}.png" alt="${esc(b.name)}"></div><div class="tx"><b>${esc(b.name)}</b><span>${esc(b.kind)}</span></div></a>`;
+const ph=(crumb,title,text,pic,logo)=>`<section class="band ph"><div class="wrap"><div><div class="crumb">${crumb}</div><h1>${title}</h1><p>${text}</p></div><div class="pic"><img src="${pic}" alt="">${logo?`<span class="chip"><img src="logo/${logo}.png" alt=""></span>`:''}</div></div></section>`;
+const rtable=rows=>`<div class="tw"><table class="stack"><thead><tr><th>자료명</th><th>브랜드</th><th>유형</th><th>언어</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r[0])}</b>${r[4]?` <span class="mut">· ${r[4]}p</span>`:''}</td><td>${esc(bn(r[1]).name)}</td><td>${esc(r[3])}</td><td>${st(r[5])}</td><td class="dls"><a class="dl" href="${r[6]}" download>${r[6].endsWith('.zip')?'ZIP 받기':'PDF 받기'}</a>${r[7]?`<a class="dl2" href="${r[7]}" download>영문 원문</a>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">조건에 맞는 자료가 없습니다.</td></tr>'}</tbody></table></div>`;
+
+const V={
+ home:()=>`
+ <section class="band hero"><div class="wrap">
+  <h1>세포배양부터 충전까지, 공정에 맞는 솔루션을 제안합니다</h1>
+  <p>Bio United Systems는 Avantor, BASF, CPC, Ecolab 등 8개 글로벌 브랜드의 원료·정제·싱글유즈·안전 제품을 국내 바이오의약품 생산 공정에 맞춰 공급합니다.</p>
+  <div class="acts"><a class="btn p" href="#solutions">공정별 솔루션 보기</a><a class="btn" href="#resources">국문 카탈로그</a></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="finder">
+   <a href="#solutions">${ICON.sol}<b>공정으로 찾기</b><span>Upstream부터 QC까지 6단계</span></a>
+   <a href="#brands">${ICON.brand}<b>브랜드로 찾기</b><span>취급 브랜드 8곳</span></a>
+   <a href="#resources">${ICON.doc}<b>카탈로그 받기</b><span>국문 자료 우선 제공</span></a>
+   <a href="#quality">${ICON.qa}<b>품질문서 요청</b><span>CoA, 규제 성명서</span></a>
+   <a href="#contact">${ICON.quote}<b>견적·샘플 요청</b><span>담당 기술영업 연결</span></a>
+  </div>
+ </div></section>
+ <section class="band" style="padding-top:12px"><div class="wrap">
+  <div class="sh"><div><h2>공정 단계별 솔루션</h2><p class="lead">필요한 단계를 고르면 해당 공정에 쓰이는 제품군과 브랜드, 관련 자료를 한 화면에서 볼 수 있습니다.</p></div><a class="btn" href="#solutions">전체 보기</a></div>
+  <div class="journey">${P.map((p,i)=>`<a href="#${p.id}" style="background-image:url(img/${p.img}.jpg)"><small>${i+1} · ${p.k}</small><b>${p.name}</b><span>${p.cats.slice(0,2).map(c=>c[0]).join(', ')}</span></a>`).join('')}</div>
+ </div></section>
+ <section class="band soft"><div class="wrap">
+  <div class="sh"><div><h2>취급 브랜드</h2><p class="lead">각 브랜드의 공식 공급 파트너로서 제품 선정부터 품질문서, 납기까지 함께 관리합니다.</p></div></div>
+  <div class="bgrid">${B.map(card).join('')}</div>
+ </div></section>
+ <section class="band"><div class="wrap lib">
+  <img src="img/equip.jpg" alt="공정 장비를 조작하는 연구원">
+  <div>
+   <h2>국문 카탈로그 자료실</h2>
+   <p class="lead">주요 브랜드 카탈로그를 국문으로 옮기고 있습니다. 국문본은 브랜드사 확인 후 순차적으로 올립니다.</p>
+   <div class="kpis">
+    <div><span class="big">${R.filter(r=>r[5]==='ko').length}</span><span>국문 자료</span></div>
+    <div><span class="big">${R.filter(r=>r[5]==='tr').length}</span><span>국문 번역 진행 중</span></div>
+    <div><span class="big">${R.length}</span><span>바로 받을 수 있는 자료</span></div>
+   </div>
+   <a class="btn p" href="#resources">자료실 바로가기</a>
+  </div>
+ </div></section>
+ <section class="band why"><div class="wrap">
+  <h2>BUS와 일하는 이유</h2>
+  <p class="lead">제품만 전달하지 않고, 고객의 공정과 품질 요구에 맞춰 공급 전 과정을 관리합니다.</p>
+  <div class="wgrid">
+   <div><b>공정 기반 기술영업</b><p>바이오공정 현장 경험을 갖춘 담당자가 공정 단계와 스케일에 맞는 제품 조합을 제안합니다.</p></div>
+   <div><b>품질문서 대응</b><p>CoA, 규제 성명서, 변경 통지 등 GMP 감사와 원료 적격성 평가에 필요한 문서를 지원합니다.</p></div>
+   <div><b>안정적 공급</b><p>고객별 사용량을 바탕으로 재고와 납기를 계획해 생산 일정에 차질이 없도록 관리합니다.</p></div>
+   <div><b>국문 기술 자료</b><p>주요 카탈로그와 기술자료를 국문으로 제공해 검토 시간을 줄입니다.</p></div>
+  </div>
+  <div class="iso"><img src="logo/iso9001.png" alt="ISO 9001"><img src="logo/iso14001.png" alt="ISO 14001"><img src="logo/iso45001.png" alt="ISO 45001"></div>
+ </div></section>`,
+
+ solutions:()=>`${ph('<a href="#home">홈</a> / 공정별 솔루션','공정별 솔루션','세포배양에서 충전, 세정과 품질관리, 작업자 안전까지. 단계마다 필요한 제품군과 브랜드를 정리했습니다.','img/sol-hero.jpg')}
+ <section class="band"><div class="wrap">
+  <div class="sh"><div><h2>공정 단계를 선택하십시오</h2><p class="lead">단계를 누르면 해당 공정의 제품군, 브랜드, 관련 자료로 이동합니다.</p></div></div>
+  <div class="journey">${P.map((p,i)=>`<a href="#${p.id}" style="background-image:url(img/${p.img}.jpg)"><small>${i+1} · ${p.k}</small><b>${p.name}</b><span>${p.cats.slice(0,2).map(c=>c[0]).join(', ')}</span></a>`).join('')}</div>
+ </div></section>
+ <section class="band soft"><div class="wrap"><h2 style="margin-bottom:22px">단계별 제품군과 브랜드</h2><div class="lines">${P.map((p,i)=>`<a class="line" href="#${p.id}" style="text-decoration:none"><small class="mut">${i+1} · ${p.k}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="tags">${[...new Set(p.cats.flatMap(c=>c[2]))].map(i=>`<span class="tag">${esc(bn(i).name)}</span>`).join('')}</div></a>`).join('')}</div></div></section>`,
+
+ brands:()=>`${ph('<a href="#home">홈</a> / 브랜드','취급 브랜드','바이오공정 원료와 정제, 싱글유즈, 오염관리, 작업자 안전까지 8개 브랜드를 공급합니다.','img/brands-hero.jpg')}
+ <section class="band"><div class="wrap"><div class="bgrid">${B.map(card).join('')}</div></div></section>`,
+
+ products:()=>`<section class="band ph psh"><div class="wrap" style="display:block"><div class="crumb"><a href="#home">홈</a> / 제품 검색</div><h1>제품 검색</h1><p>Bio United Systems가 공급하는 Avantor, BASF, CPC, Nordson, Ecolab, Amicogen, Dräger 제품을 품번이나 제품명으로 찾아보세요.</p>
+  <div class="pbox"><input id="pq" type="search" placeholder="품번 또는 제품명 (예: sodium chloride, AseptiQuik, 06508-17, X-plore)" autocomplete="off"><button class="btn p" id="pgo" type="button">검색</button></div>
+  <div class="pchips" id="pchips">${['Sodium Chloride','Tris','Sucrose','AseptiQuik','MicroCNX','L/S Pump Tubing','3D bag','Kolliphor','X-plore','DMEM'].map(x=>`<button type="button" data-q="${x}">${x}</button>`).join('')}</div>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <div class="tools">
+   <select id="pb"><option value="">전체 브랜드</option>${B.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>
+   <select id="pl"><option value="">전체 제품군</option></select>
+  </div>
+  <p class="mut" id="pcount" style="margin:4px 0 14px">제품 목록을 불러오는 중…</p>
+  <div id="pt"></div>
+  <div style="text-align:center;margin-top:18px"><button class="btn" id="pmore" type="button" hidden>더 보기</button></div>
+  <p class="note">가격과 납기는 수량·포장 단위에 따라 달라지므로 견적으로 안내드립니다. 목록에 없는 제품도 문의해 주십시오.</p>
+ </div></section>`,
+
+ resources:()=>`${ph('<a href="#home">홈</a> / 자료실','카탈로그 자료실','브랜드와 공정으로 자료를 찾고 바로 내려받으세요. 국문 번역본은 준비되는 대로 추가합니다.','img/chem.jpg')}
+ <section class="band"><div class="wrap">
+  <div class="tools">
+   <input id="rq" type="search" placeholder="자료명 검색">
+   <select id="rb"><option value="">전체 브랜드</option>${B.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>
+   <select id="rp"><option value="">전체 공정</option>${P.map(p=>`<option value="${p.id}">${p.k} · ${p.name}</option>`).join('')}</select>
+   <select id="rs"><option value="">전체 언어</option><option value="ko">국문</option><option value="tr">국문 준비 중</option><option value="en">영문</option></select>
+  </div>
+  <div id="rt"></div>
+  <div class="legend">${st('ko')} 국문 원본 ${st('tr')} 국문 번역본 준비 중 (영문 원문 제공) ${st('en')} 영문 원본</div>
+ </div></section>`,
+
+ quality:()=>`${ph('<a href="#home">홈</a> / 품질문서','품질문서 요청','GMP 감사와 원료 적격성 평가에 필요한 문서를 요청하세요. 제품코드와 Lot 번호를 알려주시면 빠르게 회신드립니다.','img/qc.jpg')}
+ <section class="band"><div class="wrap two">
+  <div><h2>제공 문서</h2><div class="lines" style="margin-top:20px;grid-template-columns:1fr">${Q.map(q=>`<div class="line"><b>${q[0]}</b><p>${q[1]}</p></div>`).join('')}</div></div>
+  <div><h2>문서 요청</h2>
+   <form id="qf" style="margin-top:20px">
+    <div class="fr"><label>회사명<input id="qf-co" required></label><label>담당자<input id="qf-nm" required></label></div>
+    <div class="fr"><label>이메일<input id="qf-em" type="email" required></label><label>브랜드<select id="qf-br">${B.map(b=>`<option>${esc(b.name)}</option>`).join('')}</select></label></div>
+    <div class="fr"><label>제품코드<input id="qf-pc" placeholder="예: 4014-07"></label><label>Lot 번호<input id="qf-lot"></label></div>
+    <div><label style="margin-bottom:8px">필요 문서</label><div class="checks">${Q.map((q,i)=>`<label><input type="checkbox" id="qf-d${i}">${q[0]}</label>`).join('')}</div></div>
+    <button class="btn p" type="submit" style="justify-self:start">요청 보내기</button>
+    <div class="ok" id="qf-ok">시안 화면입니다. 실제 사이트에서는 요청이 담당자에게 전달됩니다.</div>
+   </form>
+  </div>
+ </div></section>`,
+
+ about:()=>`${ph('<a href="#home">홈</a> / 회사소개','Bio United Systems','Bioprocess &amp; Chemical Solutions. 2011년 설립 이후 바이오의약품·제약 생산 현장에 GMP 등급 원료와 공정 소모품을 공급해 온 기술영업 중심 파트너입니다.','img/antibody.jpg')}
+ <section class="band"><div class="wrap two">
+  <div>
+   <h2>대표 인사말</h2>
+   <p class="lead">대표 인사말을 준비하고 있습니다.</p>
+  </div>
+  <div>
+   <h2>회사 개요</h2>
+   <div class="tw" style="margin-top:20px"><table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+    <tr><td>회사명</td><td><b>비유에스 주식회사</b> (Bio United Systems Co., Ltd.)</td></tr>
+    <tr><td>대표이사</td><td>김종필</td></tr>
+    <tr><td>설립</td><td>2011년 4월</td></tr>
+    <tr><td>사업 분야</td><td>바이오의약품·제약 공정용 화학원료, 싱글유즈·유체 이송, 정제, 세포배양 배지, 실험실 시약·소모품, 클린룸·작업자 안전 제품</td></tr>
+    <tr><td>사업장</td><td>수원 본사, 대전 지사</td></tr>
+    <tr><td>인증</td><td>ISO 9001 · ISO 14001 · ISO 45001</td></tr>
+    <tr><td>매출</td><td>2022년 연 매출 210억 원 달성</td></tr>
+   </tbody></table></div>
+  </div>
+ </div></section>
+ <section class="band soft"><div class="wrap">
+  <h2>회사 연혁</h2>
+  <div class="hist">${H.map(h=>`<div class="hy"><div class="yr${h[2]?' hi':''}">${h[0]}</div><ul>${h[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+  <p class="note">시안: 2018~2021년, 2023~2025년 연혁은 내부 자료 확인 후 추가합니다.</p>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <h2>조직</h2>
+  <p class="lead">영업부터 품질·물류까지 공급 전 과정을 사내에서 직접 관리합니다.</p>
+  <div class="wgrid org">${ORG.map(o=>`<div><b>${o[0]}</b><p>${o[1]}</p></div>`).join('')}</div>
+ </div></section>
+ <section class="band soft"><div class="wrap two">
+  <div><h2>인증</h2><p class="lead">품질·환경·안전보건 경영시스템 인증을 유지하고 있습니다.</p>
+   <div class="iso" style="margin-top:24px"><img src="logo/iso9001.png" alt="ISO 9001 품질경영" style="border:1px solid var(--line)"><img src="logo/iso14001.png" alt="ISO 14001 환경경영" style="border:1px solid var(--line)"><img src="logo/iso45001.png" alt="ISO 45001 안전보건" style="border:1px solid var(--line)"></div>
+  </div>
+  <div class="info"><h2>오시는 길</h2>
+   <div><span>본사</span><b>경기도 수원시 팔달구 중부대로 110<br>한라시그마팰리스 상가 304B·305호 (16471)</b></div>
+   <div><span>대표전화 · 팩스</span><b>031-232-6260 · 031-232-6261</b></div>
+   <div><span>웹사이트</span><b>www.biounitedsystems.com</b></div>
+  </div>
+ </div></section>
+ <section class="band"><div class="wrap"><h2 style="margin-bottom:24px">취급 브랜드</h2><div class="bgrid">${B.map(card).join('')}</div></div></section>`,
+
+ contact:()=>`${ph('<a href="#home">홈</a> / 견적·상담 문의','견적·상담 문의','공정과 필요한 제품을 알려주시면 담당 기술영업이 확인 후 연락드립니다.','img/hero.jpg')}
+ <section class="band"><div class="wrap two">
+  <form id="cf">
+   <div class="fr"><label>회사명<input id="cf-co" required></label><label>담당자<input id="cf-nm" required></label></div>
+   <div class="fr"><label>이메일<input id="cf-em" type="email" required></label><label>연락처<input id="cf-ph" type="tel"></label></div>
+   <div class="fr"><label>문의 유형<select id="cf-ty"><option>견적 요청</option><option>샘플 요청</option><option>기술 상담</option><option>카탈로그 요청</option><option>기타</option></select></label><label>관심 공정<select id="cf-pr">${P.map(p=>`<option>${p.k} · ${p.name}</option>`).join('')}</select></label></div>
+   <div><label style="margin-bottom:8px">관심 브랜드</label><div class="checks">${B.map((b,i)=>`<label><input type="checkbox" id="cf-b${i}">${esc(b.name)}</label>`).join('')}</div></div>
+   <label>문의 내용<textarea id="cf-msg" placeholder="제품명, 수량, 스케일, 희망 납기 등">${esc(window.__q||"")}</textarea></label>
+   <button class="btn p" type="submit" style="justify-self:start">문의 보내기</button>
+   <div class="ok" id="cf-ok">시안 화면입니다. 실제 사이트에서는 문의가 담당자에게 전달됩니다.</div>
+  </form>
+  <div class="info">
+   <div><span>대표전화</span><b>031-232-6260</b></div>
+   <div><span>팩스</span><b>031-232-6261</b></div>
+   <div><span>주소</span><b>경기도 수원시 팔달구 중부대로 110<br>한라시그마팰리스 상가 304B·305호</b></div>
+   <p class="note">품질문서(CoA, 규제 성명서)는 <a href="#quality">품질문서 요청</a>에서 접수하면 더 빠릅니다.</p>
+  </div>
+ </div></section>`
+};
+const procView=p=>{
+ const rs=R.filter(r=>r[2].split(' ').includes(p.id));
+ return `${ph(`<a href="#home">홈</a> / <a href="#solutions">공정별 솔루션</a> / ${p.k}`,`${p.k} · ${p.name}`,p.desc,`img/${p.img}.jpg`)}
+ <section class="band" style="padding-bottom:0"><div class="wrap"><nav class="subnav">${P.map(x=>`<a href="#${x.id}" class="${x.id===p.id?'on':''}">${x.k}</a>`).join('')}</nav></div></section>
+ <section class="band"><div class="wrap"><h2 style="margin-bottom:22px">제품군</h2><div class="lines">${p.cats.map(c=>`<div class="line"><h3>${c[0]}</h3><p>${c[1]}</p><div class="tags">${tagB(c[2])}</div></div>`).join('')}</div></div></section>
+ <section class="band soft"><div class="wrap"><h2 style="margin-bottom:22px">관련 자료</h2>${rtable(rs)}</div></section>`;
+};
+const brandView=b=>{
+ const rs=R.filter(r=>r[1]===b.id);
+ return `${ph(`<a href="#home">홈</a> / <a href="#brands">브랜드</a> / ${esc(b.name)}`,esc(b.name),b.desc,`img/${b.img}.jpg`,b.logo)}
+ <section class="band"><div class="wrap"><h2 style="margin-bottom:22px">제품 라인업</h2>${b.pending?'<p class="note" style="margin:-6px 0 22px">상세 제품 정보와 자료를 준비하고 있습니다. 필요한 제품은 문의 주시면 안내드립니다.</p>':''}<div class="lines">${b.lines.map(l=>`<div class="line"><h3>${l[0]}</h3><p>${l[1]}</p><div class="tags">${tagP(l[2])}</div></div>`).join('')}</div>
+  <div class="pcta"><div><b>${esc(b.name)} 제품 찾기</b><span>품번이나 제품명으로 취급 제품을 검색하고 견적을 요청하세요.</span></div><a class="btn p" href="#products" data-pb="${b.id}">제품 검색</a></div>
+  ${b.sub?`<div class="tags" style="margin-top:28px;gap:12px">${b.sub.map(s=>`<span style="background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:10px 16px"><img src="logo/${s}.png" alt="${s}" style="height:28px;width:auto"></span>`).join('')}</div>`:''}
+ </div></section>
+ <section class="band soft"><div class="wrap"><h2 style="margin-bottom:22px">카탈로그·자료</h2>${rs.length?rtable(rs):'<p class="lead" style="margin-top:0">국문 자료를 준비하고 있습니다. 필요한 자료는 문의 주시면 바로 보내드립니다.</p>'}</div></section>`;
+};
+
+const drawR=()=>{
+ const q=(document.getElementById('rq').value||'').trim().toLowerCase(),b=document.getElementById('rb').value,p=document.getElementById('rp').value,s=document.getElementById('rs').value;
+ const rs=R.filter(r=>(!q||(r[0]+' '+bn(r[1]).name).toLowerCase().includes(q))&&(!b||r[1]===b)&&(!p||r[2].split(' ').includes(p))&&(!s||r[5]===s));
+ document.getElementById('rt').innerHTML=rtable(rs);
+};
+
+let PD=null,PDp=null,pState={q:'',b:'',l:'',erp:false,n:50};
+const loadPD=()=>PDp||(PDp=fetch('products.json').then(r=>r.json()).then(d=>{PD=d;d.k=d.r.map(r=>(r[0]+' '+r[1]+' '+r[2]).toLowerCase());return d}));
+const fillLines=()=>{const sel=document.getElementById('pl');if(!sel||!PD)return;const bi=pState.b?PD.b.indexOf(pState.b):-1;
+ const ls=PD.l.map((l,i)=>[l,i]).filter(([l,i])=>bi<0||PD.r.some(r=>r[3]===bi&&r[4]===i));
+ sel.innerHTML='<option value="">전체 제품군</option>'+ls.map(([l,i])=>`<option value="${i}">${esc(l)}</option>`).join('');sel.value=pState.l;if(sel.value!==String(pState.l))pState.l='';};
+const drawP=()=>{const t=document.getElementById('pt');if(!t)return;if(!PD){t.innerHTML='';return}
+ const toks=pState.q.toLowerCase().split(/\s+/).filter(Boolean),bi=pState.b?PD.b.indexOf(pState.b):-1,li=pState.l===''?-1:+pState.l;
+ const hit=[];for(let i=0;i<PD.r.length;i++){const r=PD.r[i];if(bi>=0&&r[3]!==bi)continue;if(li>=0&&r[4]!==li)continue;const k=PD.k[i];if(toks.every(x=>k.includes(x)))hit.push(r)}
+ document.getElementById('pcount').textContent=`${hit.length.toLocaleString()}개 제품`+(toks.length||bi>=0||li>=0?' (검색 조건 적용)':` · 전체 ${PD.r.length.toLocaleString()}개`);
+ const show=hit.slice(0,pState.n);
+ t.innerHTML=show.length?`<div class="tw"><table class="stack ptab"><thead><tr><th>품번</th><th>제품명</th><th>규격·포장</th><th>브랜드 · 제품군</th><th></th></tr></thead><tbody>${show.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(B[B.findIndex(x=>x.id===PD.b[r[3]])].name)}<br><span class="mut">${esc(PD.l[r[4]])}</span></td><td><a class="dl" href="#contact" data-pq="${esc(r[0]+' '+r[1])}">견적 문의</a></td></tr>`).join('')}</tbody></table></div>`:'<p class="lead">검색 결과가 없습니다. 다른 이름이나 품번으로 찾아보시거나 문의해 주십시오.</p>';
+ document.getElementById('pmore').hidden=hit.length<=pState.n;
+};
+const initP=()=>{const q=document.getElementById('pq');q.value=pState.q;document.getElementById('pb').value=pState.b;
+ const go=()=>{pState.q=q.value.trim();pState.n=50;drawP()};let tm;
+ q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(go,180)});q.addEventListener('keydown',e=>{if(e.key==='Enter')go()});document.getElementById('pgo').onclick=go;
+ document.getElementById('pchips').onclick=e=>{const c=e.target.closest('[data-q]');if(c){q.value=c.dataset.q;go()}};
+ document.getElementById('pb').onchange=e=>{pState.b=e.target.value;pState.l='';pState.n=50;fillLines();drawP()};
+ document.getElementById('pl').onchange=e=>{pState.l=e.target.value;pState.n=50;drawP()};
+ document.getElementById('pmore').onclick=()=>{pState.n+=50;drawP()};
+ loadPD().then(()=>{fillLines();drawP()}).catch(()=>{document.getElementById('pcount').textContent='제품 목록을 불러오지 못했습니다. 새로고침해 주십시오.'});
+};
+const route=()=>{
+ const h=(location.hash||'#home').slice(1);
+ const p=pn(h),b=bn(h);
+ v.innerHTML=p?procView(p):b?brandView(b):(V[h]||V.home)();
+ if(h!=='contact')window.__q='';
+ document.querySelectorAll('nav.main a').forEach(a=>{const n=a.dataset.n;a.classList.toggle('on',n===h||(n==='solutions'&&!!p)||(n==='brands'&&!!b))});
+ document.getElementById('nav').classList.remove('open');
+ if(h==='products')initP();
+  if(h==='resources'){['rq','rb','rp','rs'].forEach(i=>document.getElementById(i).addEventListener('input',drawR));drawR()}
+ window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);
+
+v.addEventListener('click',e=>{const a=e.target.closest('[data-pb]');if(a){pState={q:'',b:a.dataset.pb,l:'',erp:false,n:50}}const q=e.target.closest('[data-pq]');if(q){window.__q=q.dataset.pq+' – 수량: , 희망 납기: ';}});
+let DLNS;const dlns=()=>DLNS||(DLNS=(window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)).catch(()=>null));
+v.addEventListener('click',async e=>{const a=e.target.closest('a[download]');if(!a)return;if(!(window.claude&&window.claude.use))return;e.preventDefault();
+ const href=a.getAttribute('href'),name=href.split('/').pop();
+ const dl=await dlns();if(!dl){const t=document.createElement('a');t.href=href;t.download=name;document.body.appendChild(t);t.click();t.remove();return}
+ toast('파일을 준비하는 중입니다…');
+ try{const r=await fetch(href);if(!r.ok)throw 0;const blob=await r.blob();await dl.save({filename:name,data:blob});toast('저장했습니다: '+name)}
+ catch(err){const c=err&&err.code;toast(c==='declined'?'저장을 취소했습니다.':c==='rate_limited'?'잠시 후 다시 눌러 주십시오.':'파일을 저장하지 못했습니다. 잠시 후 다시 시도해 주십시오.')}
+});
+v.addEventListener('submit',e=>{e.preventDefault();const ok=e.target.querySelector('.ok');if(ok){ok.classList.add('show');ok.scrollIntoView({block:'nearest'})}});
+
+document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
+const sp=document.getElementById('search'),qi=document.getElementById('q'),sr=document.getElementById('sres');
+document.getElementById('sbtn').onclick=()=>{sp.classList.toggle('open');if(sp.classList.contains('open'))qi.focus()};
+const IDX=[...P.map(p=>({t:`${p.k} · ${p.name}`,s:'공정',h:p.id,k:p.k+p.name+p.desc+p.cats.map(c=>c.join(' ')).join(' ')})),
+ ...B.map(b=>({t:b.name,s:'브랜드',h:b.id,k:b.name+b.kind+b.desc})),
+ ...B.flatMap(b=>b.lines.map(l=>({t:l[0],s:b.name,h:b.id,k:l[0]+' '+l[1]}))),
+ ...R.map(r=>({t:r[0],s:'자료 · '+ST[r[5]],h:'resources',k:r[0]+bn(r[1]).name}))];
+qi.addEventListener('input',()=>{const q=qi.value.trim().toLowerCase();
+ if(!q){sr.innerHTML='';return}
+ const m=IDX.filter(x=>x.k.toLowerCase().includes(q)).slice(0,8);
+ sr.innerHTML=`<a href="#products" data-hq="${esc(qi.value.trim())}"><span>제품 검색에서 <b>‘${esc(qi.value.trim())}’</b> 찾기</span><small>품번·제품명</small></a>`+m.map(x=>`<a href="#${x.h}">${esc(x.t)}<small>${esc(x.s)}</small></a>`).join('')});
+qi.addEventListener('keydown',e=>{if(e.key==='Enter'&&qi.value.trim()){pState={q:qi.value.trim(),b:'',l:'',erp:false,n:50};sp.classList.remove('open');qi.value='';sr.innerHTML='';if(location.hash==='#products')route();else location.hash='products'}});
+sr.addEventListener('click',e=>{const hq=e.target.closest('[data-hq]');if(hq){pState={q:hq.dataset.hq,b:'',l:'',erp:false,n:50};if(location.hash==='#products')route()}if(e.target.closest('a')){sp.classList.remove('open');qi.value='';sr.innerHTML=''}});
+document.getElementById('fbrands').innerHTML=B.map(b=>`<a href="#${b.id}">${esc(b.name)}</a>`).join('');
+route();
+}
+</script>
+</body>
+</html>
